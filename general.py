@@ -3,7 +3,7 @@ DASHBOARD GENERAL
 Panorama académico y participación estudiantil (TFI - Business Intelligence & Analytics).
 Conceptos: st.sidebar.multiselect(), st.metric(), st.columns() y gráficos Plotly.
 
-Ejecutar con:  streamlit run app.py
+Ejecutar con:  streamlit run general.py
 """
 
 import pandas as pd
@@ -151,7 +151,7 @@ with col_g2:
         largo, x="Cantidad", y="asignatura", color="Estado", orientation="h", text="Cantidad",
         color_discrete_map=COLORES_ACTIVIDAD,
     )
-    fig2.update_layout(barnorm="percent", xaxis_title="% de alumnos", yaxis_title="")
+    fig2.update_layout(barnorm="percent", xaxis_title="Cantidad de Alumnos", yaxis_title="")
     mostrar_grafico(fig2)
 
 st.divider()

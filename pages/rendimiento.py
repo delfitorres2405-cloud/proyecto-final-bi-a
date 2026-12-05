@@ -109,7 +109,7 @@ with col_g4:
         color_discrete_map=COLORES_ESTADO, category_orders={"estado": ORDEN_ESTADOS},
         title="Situación académica por asignatura (%)",
     )
-    fig4.update_layout(barnorm="percent", xaxis_title="% de alumnos", yaxis_title="")
+    fig4.update_layout(barnorm="percent", xaxis_title="Cantidad de alumnos", yaxis_title="")
     mostrar_grafico(fig4)
 
 st.divider()
