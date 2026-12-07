@@ -3,7 +3,7 @@ descargar_datos.py
 Descarga los archivos .parquet de la carpeta de Google Drive a /data.
 
 Dos formas de usarlo:
-  1) Desde la terminal:      python descargar_datos.py
+  1) Desde la terminal: python descargar_datos.py
   2) Desde la app (datos.py): se llama sola si falta data/ o con el botón "Actualizar datos".
 
 Requiere credentials.json en esta carpeta (se genera en Google Cloud Console).
@@ -19,7 +19,6 @@ BASE_DIR = Path(__file__).resolve().parent
 CREDENTIALS_FILE = BASE_DIR / "credentials.json"
 TOKEN_FILE = BASE_DIR / "token.json"
 DATA_DIR = BASE_DIR / "data"
-
 
 def _autenticar():
     # Los imports de Google van acá adentro: si los parquet ya están descargados,
@@ -41,9 +40,8 @@ def _autenticar():
         TOKEN_FILE.write_text(creds.to_json())
     return creds
 
-
 def descargar_parquets():
-    """Baja todos los .parquet de la carpeta de Drive a data/. Devuelve los nombres descargados."""
+    """Baja todos los .parquet de la carpeta de Drive a data/. Devuelve los nombres descargados"""
     from googleapiclient.discovery import build
     from googleapiclient.http import MediaIoBaseDownload
 
@@ -70,7 +68,6 @@ def descargar_parquets():
         print(f"Descargado: {archivo['name']}")
 
     return descargados
-
 
 if __name__ == "__main__":
     nombres = descargar_parquets()
