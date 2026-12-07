@@ -1,6 +1,8 @@
 # proyecto-final-bi-a
 Este proyecto se ha entregado como trabajo final de la cursada de "Business Intelligence and Data Analytics" en la Universidad de Palermo, el cual consistió en el desarrollo de una herramienta de análisis y seguimiento académico a partir de datos anonimizados provenientes de un LMS (Learning Management System) institucional.
 
+Enlace → https://proyecto-final-bi-a-8nmvdaxpt47k48pkkxdak7.streamlit.app/
+
 ## Descripción General
 El proyecto analiza la participación, la trazabilidad y el rendimiento académico de estudiantes de tres asignaturas (Álgebra, Algoritmos y Estructuras de Datos, y Probabilidad y Estadística), con el objetivo de monitorear la actividad estudiantil y apoyar decisiones pedagógicas.
 
