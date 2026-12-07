@@ -8,13 +8,11 @@ from pathlib import Path
 import pandas as pd
 import streamlit as st
 
-# ----------------------------------------------------------------------------
 # Configuración general
-# ----------------------------------------------------------------------------
 DATA = Path(__file__).parent / "data"
 
-# En el notebook las asignaturas quedaron en minúscula (limpiar_tabla).
-# Acá se pasan a un nombre prolijo para mostrar en los gráficos.
+# En el notebook las asignaturas quedaron en minúscula (limpiar_tabla)
+# Acá se pasan a un nombre prolijo para mostrar en los gráficos
 NOMBRES_ASIGNATURA = {
     "algebra": "Álgebra",
     "álgebra": "Álgebra",
@@ -32,19 +30,15 @@ COLORES_ESTADO = {
 }
 COLORES_ACTIVIDAD = {"Activos": "#2ecc71", "Inactivos": "#e74c3c"}
 
-
 def nombre_asignatura(valor):
-    """'algoritmos y estructuras de datos' -> 'Algoritmos y Estructuras de Datos'."""
+    """'algoritmos y estructuras de datos' -> 'Algoritmos y Estructuras de Datos'"""
     texto = str(valor).strip()
     return NOMBRES_ASIGNATURA.get(texto.lower(), texto.capitalize())
 
-
-# ----------------------------------------------------------------------------
 # Carga (se ejecuta una sola vez gracias a la caché)
-# ----------------------------------------------------------------------------
 @st.cache_data(show_spinner="Cargando datos...")
 def cargar_datos():
-    """Devuelve (tabla_maestra, dict_de_kpis) ya preparados."""
+    """Devuelve (tabla_maestra, dict_de_kpis) ya preparados"""
     # Los parquet viajan en el repositorio (carpeta data/)
     if not (DATA / "tabla_maestra.parquet").exists():
         raise FileNotFoundError("Falta data/tabla_maestra.parquet: copiá los parquet a la carpeta data/.")
@@ -94,33 +88,28 @@ def cargar_datos():
 
     return maestra, kpis
 
-
-# ----------------------------------------------------------------------------
 # Utilidades
-# ----------------------------------------------------------------------------
 def pct(parte, total):
-    """Porcentaje seguro (devuelve 0 si el total es 0)."""
+    """Porcentaje seguro (devuelve 0 si el total es 0)"""
     return float(parte) / float(total) * 100 if total else 0.0
 
 
 def fmt(valor, formato="{:.1f}", sufijo=""):
-    """Formatea un número; si es nulo devuelve un guion."""
+    """Formatea un número; si es nulo devuelve un guion"""
     if valor is None or pd.isna(valor):
         return "–"
     return formato.format(valor) + sufijo
 
-
 def _version_nueva():
-    """True si la versión de Streamlit soporta width='stretch'."""
+    """True si la versión de Streamlit soporta width='stretch'"""
     try:
         mayor, menor = (int(p) for p in st.__version__.split(".")[:2])
         return (mayor, menor) >= (1, 50)
     except Exception:
         return False
 
-
 def mostrar_grafico(fig, **kwargs):
-    """st.plotly_chart a todo el ancho, compatible con versiones viejas y nuevas."""
+    """st.plotly_chart a todo el ancho, compatible con versiones viejas y nuevas"""
     if _version_nueva():
         try:
             return st.plotly_chart(fig, width="stretch", **kwargs)
@@ -128,9 +117,8 @@ def mostrar_grafico(fig, **kwargs):
             pass
     return st.plotly_chart(fig, use_container_width=True, **kwargs)
 
-
 def mostrar_tabla(df, **kwargs):
-    """st.dataframe a todo el ancho, compatible con versiones viejas y nuevas."""
+    """st.dataframe a todo el ancho, compatible con versiones viejas y nuevas"""
     if _version_nueva():
         try:
             return st.dataframe(df, width="stretch", **kwargs)
