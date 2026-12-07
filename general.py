@@ -61,7 +61,6 @@ st.divider()
 # 4. Resumen consolidado por asignatura (se arma con los KPIs calculados en el notebook)
 st.subheader("Resumen consolidado por asignatura")
 
-
 def semaforo(cobertura):
     # Alerta según la cobertura de participación
     if cobertura >= 70:
@@ -69,7 +68,6 @@ def semaforo(cobertura):
     elif cobertura >= 50:
         return "🟡"
     return "🔴"
-
 
 resumen = df.groupby("asignatura").size().rename("Matriculados").reset_index()
 
@@ -151,7 +149,7 @@ with col_g2:
         largo, x="Cantidad", y="asignatura", color="Estado", orientation="h", text="Cantidad",
         color_discrete_map=COLORES_ACTIVIDAD,
     )
-    fig2.update_layout(barnorm="percent", xaxis_title="Cantidad de Alumnos", yaxis_title="")
+    fig2.update_layout(barnorm="percent", xaxis_title="Porcentaje de Alumnos", yaxis_title="")
     mostrar_grafico(fig2)
 
 st.divider()
