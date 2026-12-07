@@ -26,6 +26,9 @@ El procesamiento se realizó en un notebook de Google Colab (Python), con los ar
 
 ### 1. Ingesta y unificación
 - Se leyeron los archivos `.xlsx` de las tres asignaturas (Álgebra, Algoritmos y Estructuras de Datos, y Probabilidad y Estadística) con **pandas**, usando `pathlib` y `os` para recorrer las carpetas.
+
+<img width="556" height="642" alt="image" src="https://github.com/user-attachments/assets/1fccb34e-be4f-4860-a75e-d91abf8fd7f3" />
+
 - La función `leer_archivos` centraliza la lectura: detecta la fila del encabezado de cada reporte, unifica encabezados dobles en un solo nombre (`[Categoría] - [Subcategoría]`) y agrega la columna `asignatura` antes de concatenar, para no perder el origen de cada fila.
 - Para las calificaciones, `extraer_evaluacion` aplica **expresiones regulares** (`re`) y `html.unescape` sobre una fila de encabezado del Excel, para identificar a qué instrumento de evaluación corresponde cada archivo (parcial, autoevaluación, etc.).
 - Se obtuvieron cuatro tablas: matriculados, trazabilidad, participación y calificaciones.
@@ -54,6 +57,7 @@ El procesamiento se realizó en un notebook de Google Colab (Python), con los ar
 - Se verificó que no hubiera alumnos recursantes antes de calcular los resultados.
 - `generar_situacion_academica` calcula el puntaje final y el estado (libre, regular o promocionado) según el esquema de evaluación de cada asignatura.
 - `generar_tabla_maestra` (en `modelado.py`) cruza matriculados, situación académica, participación y trazabilidad en una única tabla `tabla_maestra.parquet`, validando que no queden duplicados por `usuario` y `asignatura`.
+<img width="1729" height="389" alt="image" src="https://github.com/user-attachments/assets/69244d33-e0e3-4a59-ad81-075025606191" />
 
 ### 7. Cálculo de KPIs
 - Los KPIs se calcularon con consultas SQL sobre DataFrames usando **DuckDB**, y cada resultado se exportó a su propio archivo `.parquet`.
@@ -72,7 +76,7 @@ El Dashboard General ofrece una vista panorámica del estado académico y del ni
 ### Variables y KPIs contemplados
 Filtro: asignatura (selección múltiple).
 
-8 tarjetas superiores (KPIs globales sobre el filtro activo):
+### 8 tarjetas superiores (KPIs globales sobre el filtro activo):
 - Matriculados vigentes: cantidad total de alumnos activos en el registro.
 - Cobertura de participación: porcentaje de alumnos activos sobre el total de matriculados.
 - Promedio de notas: media de ‘puntaje_final’ (calculada sobre alumnos ya evaluados, es decir, con estado != "Sin Evaluar").
@@ -116,6 +120,8 @@ Filtros: asignatura (selección múltiple) y rango de meses (mes_desde a mes_has
   - Top 10 alumnos con más interacciones: ranking de los 10 registros con mayor cantidad de ‘interacciones’ (usuario), coloreado por ‘asignatura’.
   - Días sin actividad hasta la fecha de corte: histograma (15 intervalos) de ‘dias_sin_actividad’ para observar la distribución de inactividad reciente entre los alumnos.
 
+<img width="1802" height="787" alt="image" src="https://github.com/user-attachments/assets/0e939caf-997b-4d01-bcfc-ce5e10e13404" />
+
 ## 📝 Rendimiento Académico
 El Dashboard de Rendimiento Académico analiza las calificaciones, la situación académica y la relación entre la actividad en el aula virtual y las notas, sobre matrícula vigente (sin bajas) y considerando principalmente alumnos ya evaluados (‘estado’ != "Sin Evaluar").
 
@@ -138,6 +144,8 @@ Filtros: asignatura (selección múltiple) y estado (selección múltiple).
 - Comparación entre instrumentos de evaluación (1 gráfico de barras agrupadas):
   - Compara ‘promedio_pct’ por ‘evaluacion’ (instrumento) y ‘asignatura’ (si el KPI ‘kpi_notas_instrumento’ está disponible).
 
+<img width="1812" height="782" alt="image" src="https://github.com/user-attachments/assets/3ce7c7a7-6fb5-4f08-8994-169648a85ee8" />
+
 ## 💻 Trazabilidad
 El Dashboard de Trazabilidad examina qué acciones realizan los alumnos dentro del aula virtual y con qué intensidad o frecuencia lo hacen a lo largo del tiempo, sobre matrícula vigente (sin bajas).
 
@@ -157,6 +165,8 @@ Filtros: asignatura (selección múltiple) y rango de meses (mes_desde a mes_has
 - Intensidad de uso por alumno (1 histograma y 1 gráfico de dispersión):
   - Distribución de interacciones por alumno: histograma (20 intervalos) de ‘interacciones’ segmentado por ‘asignatura’.
   - Días activos vs. interacciones: dispersión que cruza ‘dias_activos’ con ‘interacciones’ por ‘asignatura’, mostrando el ‘usuario’ al pasar el cursor.
+ 
+<img width="1807" height="791" alt="image" src="https://github.com/user-attachments/assets/c76a97c6-4020-4933-bf8f-16d9a921eac0" />
 
 ## Conclusiones sobre los dashboards
 - **Participación alta, pero con distinta intensidad por materia.** Casi 3 de cada 4 alumnos matriculados estuvieron activos (75,6% de cobertura). Probabilidad y Estadística es la materia con más interacciones y más tiempo de uso, y la actividad se concentra en momentos puntuales del cuatrimestre, con una caída hacia octubre.
