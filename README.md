@@ -4,7 +4,7 @@ Este proyecto se ha entregado como trabajo final de la cursada de "Business Inte
 Enlace → https://proyecto-final-bi-a-8nmvdaxpt47k48pkkxdak7.streamlit.app/
 
 ## Descripción General
-El proyecto analiza la participación, la trazabilidad y el rendimiento académico de estudiantes de tres asignaturas (Álgebra, Algoritmos y Estructuras de Datos, y Probabilidad y Estadística), con el objetivo de monitorear la actividad estudiantil y apoyar decisiones pedagógicas.
+El proyecto analiza la participación, la trazabilidad y el rendimiento académico de estudiantes de tres asignaturas (Álgebra, Algoritmos y Estructuras de Datos, y Probabilidad y Estadística), con el objetivo de realizar un seguimiento de la actividad estudiantil en la institución.
 
 Gran parte del trabajo se centró en la **ingeniería de datos**: se construyó un pipeline ETL en Python que integra y estandariza múltiples reportes Excel heterogéneos del LMS (con encabezados dobles, formatos de fecha distintos y datos faltantes), aplica limpieza, validaciones y tipado, y los modela en una tabla maestra por alumno y asignatura. A partir de ahí se calcularon los KPIs con SQL (DuckDB) y todo se almacenó en formato Parquet, que alimenta los dashboards interactivos desarrollados en Streamlit.
 
@@ -24,7 +24,7 @@ Gran parte del trabajo se centró en la **ingeniería de datos**: se construyó 
 - Dashboards: general.py, participacion.py, rendimiento.py y trazabilidad.py
 
 ## Proceso de limpieza y transformación de datos
-El procesamiento se realizó en un notebook de Google Colab (Python), con los archivos fuente almacenados en Google Drive. Los datos del LMS están anonimizados.
+El procesamiento se realizó en un notebook de Google Colab con Python, utilizando los archivos fuente almacenados en Google Drive. Los datos del LMS están anonimizados.
 
 ### 1. Ingesta y unificación
 - Se leyeron los archivos `.xlsx` de las tres asignaturas (Álgebra, Algoritmos y Estructuras de Datos, y Probabilidad y Estadística) con **pandas**, usando `pathlib` y `os` para recorrer las carpetas.
@@ -56,7 +56,6 @@ El procesamiento se realizó en un notebook de Google Colab (Python), con los ar
 - Las tablas limpias se exportaron como **Apache Parquet** (`pyarrow`, compresión Snappy), un formato columnar que reduce el tamaño de los archivos y acelera la lectura, además de conservar los tipos de datos.
 
 ### 6. Modelado
-- Se verificó que no hubiera alumnos recursantes antes de calcular los resultados.
 - `generar_situacion_academica` calcula el puntaje final y el estado (libre, regular o promocionado) según el esquema de evaluación de cada asignatura.
 - `generar_tabla_maestra` (en `modelado.py`) cruza matriculados, situación académica, participación y trazabilidad en una única tabla `tabla_maestra.parquet`, validando que no queden duplicados por `usuario` y `asignatura`.
 <img width="1729" height="389" alt="image" src="https://github.com/user-attachments/assets/69244d33-e0e3-4a59-ad81-075025606191" />
@@ -89,7 +88,7 @@ Filtro: asignatura (selección múltiple).
 - Alumnos en riesgo: cantidad de alumnos inactivos (‘~activo’) que figuran como ‘Libre’ o ‘Sin Evaluar’.
 
 ### Tabla consolidada
-Resumen consolidado por asignatura: agrupa por materia e integra un semáforo de alerta según cobertura (‘🟢 >= 70%’, ‘🟡 50%–70%’, ‘🔴 < 50%’), cantidad de matriculados, cobertura (%), promedio de notas, distribución porcentual de estados (‘Promociona’, ‘Regular’, ‘Libre’, ‘Sin evaluar’), interacciones promedio y tiempo promedio en horas.
+Resumen consolidado por asignatura: agrupa por materia e integra un semáforo de alerta según cobertura (🟢 >= 70%, 🟡 50%–70%, 🔴 < 50%), cantidad de matriculados, cobertura (%), promedio de notas, distribución porcentual de estados (‘Promociona’, ‘Regular’, ‘Libre’, ‘Sin evaluar’), interacciones promedio y tiempo promedio en horas.
 
 ### Gráficos incluidos
 - Activos vs. inactivos (gráfico de dona): muestra la proporción y cantidad total de alumnos activos frente a inactivos.
