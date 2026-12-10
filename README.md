@@ -170,16 +170,20 @@ Filtros: asignatura (selección múltiple) y rango de meses (mes_desde a mes_has
 <img width="1807" height="791" alt="image" src="https://github.com/user-attachments/assets/c76a97c6-4020-4933-bf8f-16d9a921eac0" />
 
 ## Conclusiones sobre los dashboards
-- **Participación alta, pero con distinta intensidad por materia.** Casi 3 de cada 4 alumnos matriculados estuvieron activos (75,6% de cobertura). Probabilidad y Estadística es la materia con más interacciones y más tiempo de uso, y la actividad se concentra en momentos puntuales del cuatrimestre, con una caída hacia octubre.
+- **Participación alta pero con distinta intensidad por materia.** Casi 3 de cada 4 alumnos matriculados estuvieron activos (75,6% de cobertura). Probabilidad y Estadística es la materia con más interacciones y más tiempo de uso, y la actividad se concentra en momentos puntuales del cuatrimestre, con una caída hacia octubre.
 - **Rendimiento general muy bueno.** El promedio global ronda los 88 puntos y las notas se concentran entre 80 y 100 en las tres asignaturas.
 - **Más actividad no implica mejor nota.** La correlación entre el uso de la plataforma (interacciones y tiempo de conexión) y la calificación final es muy débil, por lo que conectarse no alcanza por sí solo para aprobar.
-- **Uso mayormente pasivo.** La mayoría de las interacciones son de acceso y consulta de materiales, con poca presencia de acciones ligadas a evaluaciones o entregas.
-- **Oportunidad de acción.** Detectar a los alumnos con muchos días sin ingresar y fomentar una participación más activa en tareas y evaluaciones puede ayudar a prevenir la deserción.
+- La mayoría de las interacciones son de acceso y consulta de materiales, con poca presencia de acciones ligadas a evaluaciones o entregas.
+- Detectar a los alumnos con muchos días sin ingresar y fomentar una participación más activa en tareas y evaluaciones puede ayudar a prevenir la deserción.
 
 > Nota: los datos corresponden a un período con fecha de corte, por lo que la caída de actividad en octubre puede deberse a que la información está incompleta.
 
 ## Comentario personal sobre el proyecto
-Es uno de los proyectos más extensos que realicé en la carrera. La parte que más disfruté y me interesó fue la ingeniería de datos, ya que el diseño de dashboards era algo con lo que ya tenía experiencia. Me resultó muy gratificante ver el antes y el después: pasar de varios archivos Excel desordenados, incompletos y sin estandarizar a tablas prolijas, listas para visualizar.
+La parte más complicada para mí (me mareó un poco 🤓) fue la de armar la tabla maestra, tabla a partir de la cual se leen los datos para realizar los gráficos. Esto se debe a que tuve que resumir en una única tabla la totalidad de la información proveniente de las tablas de las tres materias. El trabajo práctico me exigía la realización y el cálculo de determinados gráficos y KPIs, por lo que en ese momento tuve que evaluar con rigurosidad qué columnas seleccionar que sean funcionales a las consignas, evitando dejar columnas que no aportaran la información necesaria. 
+
+Otra complicación que me surgió fue cuando observé que los archivos seguían distintos formatos: en las tablas de participación, los encabezados ocupaban dos filas (categoría en la primera y subcategorías en la segunda), rompiendo de esta forma la estructura que seguían los archivos previos (encabezados en una única fila), por lo que tuve que modificar la función de lectura de archivos para combinar el nombre de la categoría y la subcategoría en una sola columna, con formato '[Categoría] - [Subcategoría]'.
+
+Es uno de los proyectos más extensos que realicé en la carrera. A pesar de algunas complicaciones, la parte que más disfruté y me interesó fue la ingeniería de datos, ya que el diseño de dashboards era algo con lo que ya tenía experiencia. Me resultó muy gratificante ver el antes y el después: pasar de varios archivos Excel desordenados, incompletos y sin estandarizar a tablas prolijas, listas para visualizar.
 
 ## Autor
 María Delfina Torres — delfitorres24.05@gmail.com / www.linkedin.com/in/maría-delfina-torres-479383242 / github.com/delfitorres2405-cloud
